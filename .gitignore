@@ -1,0 +1,26 @@
+# Environnement virtuel Python
+venv/
+.venv/
+
+# Fichiers générés par Python
+__pycache__/
+*.pyc
+
+# Notebooks Jupyter
+.ipynb_checkpoints/
+
+# Données (trop lourdes, à retélécharger avec telecharger_donnees.py)
+data/
+
+# Modèle entraîné et résultats (régénérés par entrainer_modeles.py)
+models/
+resultats/
+
+# Fichiers du système et de l'éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
