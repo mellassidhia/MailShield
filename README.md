@@ -16,7 +16,7 @@ MailShield analyzes an email and the links it contains to estimate whether it is
 - [ ] Streamlit application: IDS module (risk score)
 - [ ] IPS module (quarantine, blacklist, log)
 
-The detailed results are in [report_step2.md](report_step2.md).
+
 
 ## Safety rule
 
@@ -51,7 +51,6 @@ Run the scripts in this order:
 | `prepare_data.py` | reading, cleaning and splitting of the data |
 | `features.py` | computation of the features (URLs, sender) |
 | `train_models.py` | training, comparison and saving of the best model |
-| `report_step2.md` | progress report |
 
 ## Data
 
