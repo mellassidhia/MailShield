@@ -1,30 +1,30 @@
 # MailShield
 
-Détection intelligente et prévention du phishing (IDS / IPS basé sur le Machine Learning).
+Intelligent phishing detection and prevention (IDS / IPS based on Machine Learning).
 
-MailShield analyse un email et les liens qu'il contient pour estimer s'il s'agit d'une tentative de phishing. Le projet compare trois modèles de Machine Learning (Naive Bayes, SVM, Random Forest) et sauvegarde le meilleur.
+MailShield analyzes an email and the links it contains to estimate whether it is a phishing attempt. The project compares three Machine Learning models (Naive Bayes, SVM, Random Forest) and saves the best one.
 
-**Auteurs :** Dhia Eddine Mellassi, Mohamed Chaibi
+**Authors:** Dhia Eddine Mellassi, Mohamed Chaibi
 
-## État du projet
+## Project status
 
-- [x] Prétraitement des données
-- [x] Extraction des caractéristiques (texte, URLs, expéditeur)
-- [x] Entraînement et comparaison de trois modèles
-- [x] Test de généralisation sur un corpus externe
-- [ ] Choix du seuil de décision
-- [ ] Application Streamlit : module IDS (score de risque)
-- [ ] Module IPS (quarantaine, liste noire, journal)
+- [x] Data preprocessing
+- [x] Feature extraction (text, URLs, sender)
+- [x] Training and comparison of three models
+- [x] Generalization test on an external corpus
+- [ ] Choice of the decision threshold
+- [ ] Streamlit application: IDS module (risk score)
+- [ ] IPS module (quarantine, blacklist, log)
 
-Le détail des résultats est dans [rapport_etape2.md](rapport_etape2.md).
+The detailed results are in [report_step2.md](report_step2.md).
 
-## Règle de sécurité
+## Safety rule
 
-Aucun vrai email de phishing n'est envoyé à une personne. Nous utilisons uniquement des corpus publics et nous n'ouvrons jamais les liens des emails de phishing. Les emails sont lus comme du texte par un programme Python.
+No real phishing email is sent to anyone. We only use public corpora and we never open the links of phishing emails. The emails are read as text by a Python program.
 
 ## Installation
 
-Python 3.11 ou plus récent est nécessaire.
+Python 3.11 or newer is required.
 
 ```
 python -m venv venv
@@ -32,30 +32,30 @@ venv\Scripts\activate
 pip install pandas scikit-learn matplotlib beautifulsoup4 nltk joblib streamlit notebook
 ```
 
-Sous Linux ou macOS, remplacer la deuxième ligne par `source venv/bin/activate`.
+On Linux or macOS, replace the second line with `source venv/bin/activate`.
 
-## Utilisation
+## Usage
 
-Lancer les scripts dans cet ordre :
+Run the scripts in this order:
 
-1. `python telecharger_donnees.py` télécharge les emails légitimes (SpamAssassin).
-2. Télécharger à la main les emails de phishing du corpus de Jose Nazario (https://monkey.org/~jose/phishing/) et les placer dans `data/raw` : `phishing0.mbox`, `phishing1.mbox`, `phishing2.mbox`, `phishing3.mbox` et `phishing-2025`.
-3. `python preparer_donnees.py` lit et nettoie les emails, puis crée `data/train.csv`, `data/test.csv` et `data/externe.csv`.
-4. `python entrainer_modeles.py` entraîne et compare les modèles, puis sauvegarde le meilleur dans `models/meilleur_modele.joblib`. Les tableaux et graphiques sont créés dans `resultats/`.
+1. `python download_data.py` downloads the legitimate emails (SpamAssassin).
+2. Download the phishing emails of the Jose Nazario corpus by hand (https://monkey.org/~jose/phishing/) and put them in `data/raw`: `phishing0.mbox`, `phishing1.mbox`, `phishing2.mbox`, `phishing3.mbox` and `phishing-2025`.
+3. `python prepare_data.py` reads and cleans the emails, then creates `data/train.csv`, `data/test.csv` and `data/external.csv`.
+4. `python train_models.py` trains and compares the models, then saves the best one in `models/best_model.joblib`. The tables and charts are created in `results/`.
 
-## Fichiers
+## Files
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `telecharger_donnees.py` | télécharge les emails légitimes |
-| `preparer_donnees.py` | lecture, nettoyage et séparation des données |
-| `caracteristiques.py` | calcul des caractéristiques (URLs, expéditeur) |
-| `entrainer_modeles.py` | entraînement, comparaison et sauvegarde du meilleur modèle |
-| `rapport_etape2.md` | rapport d'avancement |
+| `download_data.py` | downloads the legitimate emails |
+| `prepare_data.py` | reading, cleaning and splitting of the data |
+| `features.py` | computation of the features (URLs, sender) |
+| `train_models.py` | training, comparison and saving of the best model |
+| `report_step2.md` | progress report |
 
-## Données
+## Data
 
-- Emails légitimes : [SpamAssassin Public Corpus](https://spamassassin.apache.org/old/publiccorpus/)
-- Emails de phishing : corpus de Jose Nazario, https://monkey.org/~jose/phishing/
+- Legitimate emails: [SpamAssassin Public Corpus](https://spamassassin.apache.org/old/publiccorpus/)
+- Phishing emails: Jose Nazario corpus, https://monkey.org/~jose/phishing/
 
-Les données ne sont pas incluses dans ce dépôt, car elles sont trop lourdes.
+The data is not included in this repository because it is too large.
