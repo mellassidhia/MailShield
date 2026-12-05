@@ -24,7 +24,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import MaxAbsScaler
 from sklearn.svm import LinearSVC
 
-from features import NUMBER_COLUMNS, add_features
+from features import NUMBER_COLUMNS, load_emails
 
 SELECTION_SET = "external"
 
@@ -36,17 +36,10 @@ os.makedirs("models", exist_ok=True)
 # ---------------------------------------------------------------
 
 
-def load(name):
-    df = pd.read_csv(f"data/{name}.csv").fillna("")
-    # the text = subject + body (we keep the first 5000 characters to go faster)
-    df["text"] = (df["subject"] + " " + df["body"]).str[:5000]
-    return add_features(df)
-
-
 print("Loading the data and computing the features...")
-train = load("train")
-test = load("test")
-external = load("external")
+train = load_emails("data/train.csv")
+test = load_emails("data/test.csv")
+external = load_emails("data/external.csv")
 
 # ---------------------------------------------------------------
 # 2. Create the models
@@ -66,7 +59,6 @@ def create_model(classifier):
 
 models = {
     "Naive Bayes": create_model(MultinomialNB()),
-    # LinearSVC is a fast SVM; CalibratedClassifierCV adds a probability score to it
     "SVM": create_model(CalibratedClassifierCV(LinearSVC())),
     "Random Forest": create_model(RandomForestClassifier(n_estimators=100, random_state=42, n_jobs=-1)),
 }
@@ -80,7 +72,7 @@ def evaluate(model, df):
     """Returns the metrics and the predictions of the model on a dataset."""
     start = time.time()
     predictions = model.predict(df)
-    time_ms = (time.time() - start) / len(df) * 1000  # average time per email
+    time_ms = (time.time() - start) / len(df) * 1000 
 
     true_negatives, false_positives, _, _ = confusion_matrix(df["label"], predictions).ravel()
     metrics = {
@@ -123,7 +115,6 @@ print(table[table["Set"] == "external"].drop(columns="Set").to_string(index=Fals
 # 5. Charts
 # ---------------------------------------------------------------
 
-# Confusion matrices (test set)
 figure, axes = plt.subplots(1, 3, figsize=(15, 4))
 for axis, (name, predictions) in zip(axes, test_predictions.items()):
     ConfusionMatrixDisplay.from_predictions(
@@ -134,7 +125,6 @@ plt.tight_layout()
 plt.savefig("results/confusion_matrices.png")
 plt.close()
 
-# F1-score comparison (test and external)
 f1 = table.pivot(index="Model", columns="Set", values="F1")
 f1[["test", "external"]].plot(kind="bar", ylim=(0, 1), title="F1-score per model")
 plt.ylabel("F1-score")
@@ -147,8 +137,6 @@ plt.close()
 # 6. Choose and save the best model
 # ---------------------------------------------------------------
 
-# The best F1 on SELECTION_SET (see the top of the file).
-# (In the report, also discuss the False Positive Rate and the other set.)
 best_name = table[table["Set"] == SELECTION_SET].sort_values("F1", ascending=False).iloc[0]["Model"]
 joblib.dump(models[best_name], "models/best_model.joblib")
 

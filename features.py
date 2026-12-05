@@ -5,10 +5,8 @@ from urllib.parse import urlparse
 import pandas as pd
 
 SUSPICIOUS_URL_WORDS = ["login", "verify", "secure", "update", "account"]
-# English and French urgency words
 URGENCY_WORDS = ["urgent", "immediately", "immédiatement", "suspended", "suspendu", "expire", "important"]
 
-# The numeric columns used by the models
 NUMBER_COLUMNS = [
     "num_links",
     "url_avg_length",
@@ -31,7 +29,7 @@ def domain_of(url):
     """Returns the domain name of a URL (e.g. 'www.paypal.com')."""
     try:
         return (urlparse(url).hostname or "").lower()
-    except ValueError:
+    except ValueError: 
         return ""
 
 
@@ -76,21 +74,18 @@ def address_domain(full_address):
 
 def sender_features(sender, reply_to, subject, body):
     """Features of the sender, the subject and the text."""
-    display_name, _ = parseaddr(sender)
+    display_name, address = parseaddr(sender)
     domain = address_domain(sender)
+    local_part = address.split("@")[0].lower()
 
-    # The displayed name (e.g. 'PayPal') does not appear in the domain (e.g. 'evil.ru')
     name_words = [w for w in re.findall(r"[a-z]+", display_name.lower()) if len(w) > 3]
-    sender_name_mismatch = int(len(name_words) > 0 and not any(w in domain for w in name_words))
+    sender_name_mismatch = int(len(name_words) > 0 and not any(w in domain or w in local_part for w in name_words))
 
-    # The reply address (Reply-To) belongs to another domain than the sender
     reply_domain = address_domain(reply_to)
     reply_to_mismatch = int(reply_domain != "" and reply_domain != domain)
 
-    # Urgency words in the subject
     urgency_words = sum(w in subject.lower() for w in URGENCY_WORDS)
 
-    # Proportion of capital letters and exclamation marks in the text
     letters = [c for c in body if c.isalpha()]
     uppercase_ratio = sum(c.isupper() for c in letters) / len(letters) if letters else 0
     exclamation_ratio = body.count("!") / max(len(body), 1)
@@ -113,3 +108,13 @@ def add_features(df):
         row.update(sender_features(mail["sender"], mail["reply_to"], mail["subject"], mail["body"]))
         rows.append(row)
     return pd.concat([df, pd.DataFrame(rows)], axis=1)
+
+
+def emails_to_features(df):
+    df = df.fillna("").copy()
+    df["text"] = (df["subject"] + " " + df["body"]).str[:5000]
+    return add_features(df)
+
+
+def load_emails(csv_path):
+    return emails_to_features(pd.read_csv(csv_path))

@@ -1,0 +1,9 @@
+From: IT Helpdesk <helpdesk@it-helpdesk-verify.example>
+To: recipient@mail.example
+Subject: Verify your account now or lose access
+Content-Type: text/plain; charset=utf-8
+
+Dear user,
+
+Your email account will be disabled today. Verify your account now or you will lose access:
+http://192.0.2.88/helpdesk/verify

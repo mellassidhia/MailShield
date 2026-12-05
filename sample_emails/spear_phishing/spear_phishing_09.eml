@@ -1,0 +1,11 @@
+From: Code Platform <notifications@codeplatform-access.example>
+To: recipient@mail.example
+Subject: Your repository access will expire
+Content-Type: text/plain; charset=utf-8
+
+Hello Walid,
+
+The access token used by your repository fictional-api will expire in 2 days. Generate a new one in your settings to keep your builds running:
+https://codeplatform-access.example/settings/tokens
+
+Code Platform

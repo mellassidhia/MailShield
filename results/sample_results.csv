@@ -1,0 +1,31 @@
+type,file,subject,risk_percent,decision
+legitimate,legitimate_01.eml,Meeting notes for Thursday project review,1.3,ACCEPTED
+legitimate,legitimate_02.eml,Exam schedule for next week,5.9,ACCEPTED
+legitimate,legitimate_03.eml,Quarterly planning agenda,0.2,ACCEPTED
+legitimate,legitimate_04.eml,Your book is ready for pickup,57.8,QUARANTINE
+legitimate,legitimate_05.eml,Lunch on Friday?,0.1,ACCEPTED
+legitimate,legitimate_06.eml,Tech Weekly: five articles worth reading,6.3,ACCEPTED
+legitimate,legitimate_07.eml,Code review for the login module,2.4,ACCEPTED
+legitimate,legitimate_08.eml,Thank you for the presentation,1.2,ACCEPTED
+legitimate,legitimate_09.eml,Invitation: graduation ceremony,8.2,ACCEPTED
+legitimate,legitimate_10.eml,Photos from the trip,14.7,SUSPICIOUS
+phishing,phishing_01.eml,URGENT: Your account will be suspended,100.0,QUARANTINE
+phishing,phishing_02.eml,Your package could not be delivered,35.2,SUSPICIOUS
+phishing,phishing_03.eml,Your password expires today,99.8,QUARANTINE
+phishing,phishing_04.eml,Congratulations! You won a 500 gift card,65.4,QUARANTINE
+phishing,phishing_05.eml,Tax refund pending: confirm your details,99.9,QUARANTINE
+phishing,phishing_06.eml,Mailbox full: verify to avoid message loss,99.2,QUARANTINE
+phishing,phishing_07.eml,"Unusual login detected, secure your account",99.5,QUARANTINE
+phishing,phishing_08.eml,Confirm your card immediately,100.0,QUARANTINE
+phishing,phishing_09.eml,Salary payment on hold,94.7,QUARANTINE
+phishing,phishing_10.eml,Verify your account now or lose access,100.0,QUARANTINE
+spear_phishing,spear_phishing_01.eml,Budget approval for Q1,0.3,ACCEPTED
+spear_phishing,spear_phishing_02.eml,Reviewer request for your paper on network se,40.3,SUSPICIOUS
+spear_phishing,spear_phishing_03.eml,Server certificate renewal required for mail.,35.5,SUSPICIOUS
+spear_phishing,spear_phishing_04.eml,Resume for the open analyst position,4.9,ACCEPTED
+spear_phishing,spear_phishing_05.eml,"Student grade correction request, course CS20",14.7,SUSPICIOUS
+spear_phishing,spear_phishing_06.eml,Invoice 2291 from your supplier Delta Parts,4.1,ACCEPTED
+spear_phishing,spear_phishing_07.eml,Shared folder: project timeline,17.1,SUSPICIOUS
+spear_phishing,spear_phishing_08.eml,Quick favor for the client event,2.8,ACCEPTED
+spear_phishing,spear_phishing_09.eml,Your repository access will expire,79.6,QUARANTINE
+spear_phishing,spear_phishing_10.eml,Conference registration confirmation: please ,62.1,QUARANTINE

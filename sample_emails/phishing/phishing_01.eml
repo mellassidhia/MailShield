@@ -1,0 +1,10 @@
+From: ExampleBank Security <alert@examplebank-secure-login.example>
+To: recipient@mail.example
+Subject: URGENT: Your account will be suspended
+Content-Type: text/plain; charset=utf-8
+
+DEAR CUSTOMER!!!
+
+We detected unusual activity on your account. Your account will be suspended in 24 hours.
+Verify your identity immediately to keep access:
+http://192.0.2.15/examplebank/login.php

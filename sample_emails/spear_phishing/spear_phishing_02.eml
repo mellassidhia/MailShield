@@ -1,0 +1,13 @@
+From: Journal Editor <editor@journal-of-netsec.example>
+To: recipient@mail.example
+Subject: Reviewer request for your paper on network security
+Content-Type: text/plain; charset=utf-8
+
+Dear Dr. Ben Salah,
+
+We read your recent paper on intrusion detection and we would like to invite you to review a related submission.
+Please sign in to the reviewer page to accept or decline:
+https://journal-of-netsec.example/reviewer/login
+
+Best regards,
+The Editorial Office

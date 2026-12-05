@@ -1,0 +1,11 @@
+From: Leila Mansour <leila.mansour@fictionalcorp.example>
+To: recipient@mail.example
+Subject: Code review for the login module
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+I reviewed your changes to the login module. The logic looks good, I only left two small comments about error messages.
+The review is here: https://git.fictionalcorp.example/review/118
+
+Leila

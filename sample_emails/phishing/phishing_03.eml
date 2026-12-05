@@ -1,0 +1,9 @@
+From: CloudDocs Team <team@clouddocs-support.example>
+To: recipient@mail.example
+Subject: Your password expires today
+Content-Type: text/plain; charset=utf-8
+
+Your CloudDocs password expires today. To keep your files, confirm your password now:
+http://clouddocs.example@203.0.113.7/reset
+
+If you do not act, your account will be deleted.

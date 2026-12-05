@@ -1,0 +1,7 @@
+From: SocialNet Security <security@socialnet-help.example>
+To: recipient@mail.example
+Subject: Unusual login detected, secure your account
+Content-Type: text/plain; charset=utf-8
+
+We noticed a login to your account from a new device. If this was not you, secure your account immediately:
+http://socialnet-help.example/secure-your-account/login

@@ -12,11 +12,12 @@ MailShield analyzes an email and the links it contains to estimate whether it is
 - [x] Feature extraction (text, URLs, sender)
 - [x] Training and comparison of three models
 - [x] Generalization test on an external corpus
-- [ ] Choice of the decision threshold
-- [ ] Streamlit application: IDS module (risk score)
-- [ ] IPS module (quarantine, blacklist, log)
+- [x] Choice of the decision thresholds
+- [x] IDS/IPS engine (risk score, clues, quarantine, blacklist, log)
+- [x] Streamlit application
+- [ ] Real-time mode
 
-
+The detailed results are in [report_step2.md](report_step2.md).
 
 ## Safety rule
 
@@ -40,8 +41,11 @@ Run the scripts in this order:
 
 1. `python download_data.py` downloads the legitimate emails (SpamAssassin).
 2. Download the phishing emails of the Jose Nazario corpus by hand (https://monkey.org/~jose/phishing/) and put them in `data/raw`: `phishing0.mbox`, `phishing1.mbox`, `phishing2.mbox`, `phishing3.mbox` and `phishing-2025`.
-3. `python prepare_data.py` reads and cleans the emails, then creates `data/train.csv`, `data/test.csv` and `data/external.csv`.
-4. `python train_models.py` trains and compares the models, then saves the best one in `models/best_model.joblib`. The tables and charts are created in `results/`.
+3. Download the Enron email archive (https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz) and save it as `data/raw/enron_mail_20150507.tgz`. Do not unpack it. It adds more varied legitimate emails to the training data.
+4. `python prepare_data.py` reads and cleans the emails, then creates `data/train.csv`, `data/test.csv` and `data/external.csv`.
+5. `python train_models.py` trains and compares the models, then saves the best one in `models/best_model.joblib`. The tables and charts are created in `results/`.
+6. `python choose_threshold.py` chooses the suspect and quarantine thresholds and saves them in `models/thresholds.json`.
+7. `streamlit run app.py` starts the application. You can also analyze one email from the command line: `python shield.py sample_emails/phishing.eml`.
 
 ## Files
 
@@ -51,6 +55,11 @@ Run the scripts in this order:
 | `prepare_data.py` | reading, cleaning and splitting of the data |
 | `features.py` | computation of the features (URLs, sender) |
 | `train_models.py` | training, comparison and saving of the best model |
+| `choose_threshold.py` | choice of the suspect and quarantine thresholds |
+| `shield.py` | IDS/IPS engine: score, clues, decision, blacklist and log |
+| `app.py` | Streamlit application |
+| `sample_emails/` | fabricated test emails (legitimate, phishing, spear phishing) |
+| `report_step2.md` | progress report |
 
 ## Data
 

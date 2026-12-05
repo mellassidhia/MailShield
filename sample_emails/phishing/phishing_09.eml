@@ -1,0 +1,7 @@
+From: Payroll Department <payroll@payroll-update-center.example>
+To: recipient@mail.example
+Subject: Salary payment on hold
+Content-Type: text/plain; charset=utf-8
+
+Your salary payment is on hold because of missing information. Update your details now:
+http://payroll-update-center.example/login?user=employee

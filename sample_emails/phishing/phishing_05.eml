@@ -1,0 +1,7 @@
+From: Tax Refund Office <refund@tax-refund-online.example>
+To: recipient@mail.example
+Subject: Tax refund pending: confirm your details
+Content-Type: text/plain; charset=utf-8
+
+You have a pending tax refund of 412.80. To receive it, confirm your bank details and your account information here:
+http://secure-update.tax-refund-online.example/refund/confirm/account

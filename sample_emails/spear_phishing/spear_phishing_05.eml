@@ -1,0 +1,11 @@
+From: Atlas University Registrar <registrar@atlas-university-portal.example>
+To: recipient@mail.example
+Subject: Student grade correction request, course CS201
+Content-Type: text/plain; charset=utf-8
+
+Dear Prof. Trabelsi,
+
+A student of your course CS201 submitted a grade correction request. Please review it in the registrar system:
+https://atlas-university-portal.example/grades/edit
+
+Registrar's Office

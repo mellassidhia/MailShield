@@ -1,0 +1,7 @@
+From: Mail Admin <admin@mailbox-support.example>
+To: recipient@mail.example
+Subject: Mailbox full: verify to avoid message loss
+Content-Type: text/plain; charset=utf-8
+
+Your mailbox is 99% full. Verify your account now to avoid losing incoming messages:
+http://198.51.100.23/webmail/verify

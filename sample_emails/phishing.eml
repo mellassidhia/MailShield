@@ -1,0 +1,9 @@
+From: ExampleBank Support <security@examplebank-verify.example>
+Reply-To: help@mail-collector.example
+To: customer@mail.example
+Subject: URGENT: Your account will be suspended immediately
+Content-Type: text/plain; charset=utf-8
+
+DEAR CUSTOMER!!! We detected unusual activity on your account.
+Your account will be suspended in 24 hours. Verify your password now to keep access:
+http://192.0.2.10/login/verify-account?id=48213

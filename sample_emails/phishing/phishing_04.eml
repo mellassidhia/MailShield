@@ -1,0 +1,8 @@
+From: ShopMart Rewards <prize@shopmart-winners.example>
+To: recipient@mail.example
+Subject: Congratulations! You won a 500 gift card
+Content-Type: text/plain; charset=utf-8
+
+Congratulations!!! You are our lucky winner of a 500 gift card.
+Claim your prize in the next 2 hours before it expires:
+http://bit.example/claim-now

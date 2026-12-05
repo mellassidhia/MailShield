@@ -1,13 +1,17 @@
 import email
 import mailbox
 import os
+import random
 import re
+import tarfile
 
 import pandas as pd
 from bs4 import BeautifulSoup
 from sklearn.model_selection import train_test_split
 
 RAW_FOLDER = "data/raw"
+ENRON_FILE = "enron_mail_20150507.tgz"
+ENRON_SAMPLE_SIZE = 3000
 
 # ---------------------------------------------------------------
 # 1. Read one email
@@ -44,10 +48,9 @@ def extract_body(msg):
         if part_type == "text/html":
             text, html_links = html_to_text(text)
             links += html_links
-        # also look for URLs written directly in the text
         links += re.findall(r"https?://[^\s<>\"']+", text)
         pieces.append(text)
-    links = [link for link in links if link.startswith("http")]  # keep only http/https
+    links = [link for link in links if link.startswith("http")]
     return " ".join(pieces), links
 
 
@@ -59,7 +62,7 @@ def read_email(msg, label, source):
         "reply_to": str(msg.get("Reply-To", "")),
         "subject": str(msg.get("Subject", "")),
         "body": body,
-        "links": " ".join(links),  # the URLs, separated by a space
+        "links": " ".join(links),  
         "label": label,
         "source": source,
     }
@@ -75,12 +78,33 @@ def read_ham_folder(folder_name):
     rows = []
     folder_path = os.path.join(RAW_FOLDER, folder_name)
     for file_name in os.listdir(folder_path):
-        if file_name == "cmds":  # technical file, not an email
+        if file_name == "cmds": 
             continue
         with open(os.path.join(folder_path, file_name), "rb") as f:
             msg = email.message_from_binary_file(f)
         rows.append(read_email(msg, 0, folder_name))
     return rows
+
+
+def read_enron_ham(file_name, sample_size):
+    """Enron legitimate emails: a random sample read directly from the archive."""
+    generator = random.Random(42)
+    chosen = []
+    seen = 0
+    with tarfile.open(os.path.join(RAW_FOLDER, file_name), "r|gz") as archive:
+        for member in archive:
+            parts = member.name.split("/")
+            if not member.isfile() or len(parts) < 3 or parts[-2] not in ("inbox", "_sent_mail"):
+                continue
+            if len(chosen) < sample_size:
+                chosen.append(archive.extractfile(member).read())
+            else:
+                slot = generator.randint(0, seen)
+                if slot < sample_size:
+                    chosen[slot] = archive.extractfile(member).read()
+            seen += 1
+    print(f"  Enron: {seen} emails found, {len(chosen)} sampled")
+    return [read_email(email.message_from_bytes(data), 0, "enron") for data in chosen]
 
 
 def read_phishing_mbox(file_name):
@@ -98,13 +122,12 @@ def read_phishing_mbox(file_name):
 
 def clean(df):
     """Removes extra spaces, empty emails and duplicates."""
-    # several spaces -> one space
     df["body"] = df["body"].apply(lambda t: re.sub(r"\s+", " ", t).strip())
     df["subject"] = df["subject"].apply(lambda t: re.sub(r"\s+", " ", t).strip())
 
     before = len(df)
-    df = df[df["body"].str.len() > 20]  # empty or almost empty emails
-    df = df.drop_duplicates(subset=["subject", "body"])  # duplicates
+    df = df[df["body"].str.len() > 20]  
+    df = df.drop_duplicates(subset=["subject", "body"])  
     print(f"  cleaning: {before} -> {len(df)} emails")
     return df.reset_index(drop=True)
 
@@ -119,6 +142,13 @@ def main():
     ham = read_ham_folder("easy_ham")
     external_ham = read_ham_folder("easy_ham_2")
 
+    enron = []
+    if os.path.exists(os.path.join(RAW_FOLDER, ENRON_FILE)):
+        print("Reading the Enron emails (this can take a few minutes)...")
+        enron = read_enron_ham(ENRON_FILE, ENRON_SAMPLE_SIZE)
+    else:
+        print("Enron archive not found in data/raw, skipping it")
+
     print("Reading the phishing emails...")
     phishing = []
     for name in ["phishing0.mbox", "phishing1.mbox", "phishing2.mbox", "phishing3.mbox"]:
@@ -126,7 +156,7 @@ def main():
     external_phishing = read_phishing_mbox("phishing-2025")
 
     print("Cleaning the main corpus:")
-    main_corpus = clean(pd.DataFrame(ham + phishing))
+    main_corpus = clean(pd.DataFrame(ham + enron + phishing))
     print("Cleaning the external corpus:")
     external = clean(pd.DataFrame(external_ham + external_phishing))
 
@@ -136,7 +166,6 @@ def main():
     print("\nNumber of emails per class (external corpus):")
     print(external["label"].value_counts().rename(names))
 
-    # 80% / 20% split, keeping the same proportion of classes (stratify)
     train, test = train_test_split(
         main_corpus, test_size=0.2, stratify=main_corpus["label"], random_state=42
     )

@@ -1,0 +1,11 @@
+From: Hosting Support <support@hosting-provider-billing.example>
+To: recipient@mail.example
+Subject: Server certificate renewal required for mail.fictionalcorp.example
+Content-Type: text/plain; charset=utf-8
+
+Hello Amine,
+
+The certificate of mail.fictionalcorp.example expires in 3 days. Renew it from your administrator console to avoid downtime:
+https://hosting-provider-billing.example/renew
+
+Hosting Support
