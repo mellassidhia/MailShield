@@ -14,7 +14,7 @@ MailShield analyzes an email and the links it contains to estimate whether it is
 - [x] Generalization test on an external corpus
 - [x] Choice of the decision thresholds
 - [x] IDS/IPS engine (risk score, clues, quarantine, blacklist, log)
-- [x] Streamlit application
+- [x] Streamlit application (analysis, dashboard, history, blacklist)
 - [x] Instant analysis of an email (paste or upload, result in milliseconds)
 
 ## Safety rule

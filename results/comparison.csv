@@ -1,7 +1,7 @@
 Model,Set,Accuracy,Precision,Recall,F1,False Positive Rate,Time (ms/email)
-Naive Bayes,test,0.9432,0.9744,0.8731,0.921,0.014,0.1959
-Naive Bayes,external,0.9199,1.0,0.6711,0.8032,0.0,0.1787
-SVM,test,0.9919,0.9908,0.9878,0.9893,0.0056,0.2025
-SVM,external,0.9379,0.997,0.7472,0.8542,0.0007,0.2051
-Random Forest,test,0.9936,0.9939,0.9893,0.9916,0.0037,0.2194
-Random Forest,external,0.9139,0.9966,0.6488,0.7859,0.0007,0.2004
+Naive Bayes,test,0.9426,0.9744,0.8716,0.9201,0.014,0.1858
+Naive Bayes,external,0.9183,1.0,0.6644,0.7984,0.0,0.219
+SVM,test,0.993,0.9938,0.9878,0.9908,0.0037,0.1894
+SVM,external,0.9374,1.0,0.7427,0.8524,0.0,0.1753
+Random Forest,test,0.9936,0.9939,0.9893,0.9916,0.0037,0.2302
+Random Forest,external,0.9096,0.9965,0.6309,0.7726,0.0007,0.2012

@@ -1,6 +1,8 @@
+import pandas as pd
 import streamlit as st
 
 import shield
+from features import address_domain, domain_of
 
 # ---------------------------------------------------------------
 # 1. Page setup
@@ -61,7 +63,9 @@ def show_result(result):
 # 4. Tabs
 # ---------------------------------------------------------------
 
-tab_analyze, tab_history, tab_blacklist = st.tabs(["Analyze an email", "History", "Blacklist"])
+tab_analyze, tab_dashboard, tab_history, tab_blacklist = st.tabs(
+    ["Analyze an email", "Dashboard", "History", "Blacklist"]
+)
 
 with tab_analyze:
     uploaded_file = st.file_uploader("Upload an email (.eml or .txt)", type=["eml", "txt"])
@@ -73,6 +77,48 @@ with tab_analyze:
             st.warning("Upload or paste an email first.")
         else:
             show_result(shield.analyze_email(raw_email))
+
+with tab_dashboard:
+    history = shield.read_history()
+    if history.empty:
+        st.info("No email analyzed yet.")
+    else:
+        decisions = ["ACCEPTED", "SUSPICIOUS", "QUARANTINE"]
+        counts = history["decision"].value_counts().reindex(decisions, fill_value=0)
+
+        columns = st.columns(4)
+        columns[0].metric("Emails analyzed", len(history))
+        for column, decision in zip(columns[1:], decisions):
+            column.metric(decision.capitalize(), int(counts[decision]))
+
+        st.subheader("Emails per decision")
+        st.bar_chart(counts)
+
+        st.subheader("Risk score of each analysis over time")
+        scores_over_time = history.assign(time=pd.to_datetime(history["time"])).set_index("time")["score_percent"]
+        st.line_chart(scores_over_time)
+
+        st.subheader("Distribution of the risk scores")
+        score_ranges = pd.cut(history["score_percent"], bins=range(0, 101, 10), include_lowest=True)
+        distribution = score_ranges.value_counts(sort=False)
+        distribution.index = distribution.index.astype(str)
+        st.bar_chart(distribution)
+
+        st.subheader("Top sender domains of suspicious and quarantined emails")
+        flagged = history[history["decision"] != "ACCEPTED"]
+        sender_domains = flagged["sender"].apply(address_domain).replace("", pd.NA).dropna().value_counts().head(10)
+        if sender_domains.empty:
+            st.info("No suspicious or quarantined email yet.")
+        else:
+            st.bar_chart(sender_domains)
+
+        st.subheader("Top domains of blacklisted links")
+        link_domains = pd.Series([domain_of(url) for url in shield.load_blacklist()], dtype="object")
+        link_domains = link_domains.replace("", pd.NA).dropna().value_counts().head(10)
+        if link_domains.empty:
+            st.info("The blacklist is empty.")
+        else:
+            st.bar_chart(link_domains)
 
 with tab_history:
     st.subheader("All analyses")

@@ -1,7 +1,6 @@
 From: ExampleBank <noreply@exarnplebank.example>
 To: recipient@mail.example
 Subject: Confirm your card immediately
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/html; charset=utf-8
 
-Your card has been temporarily blocked. Confirm your card details immediately to unblock it:
-http://login.verify.examplebank.card-update.example/confirm
+<html><body><p>Your card has been temporarily blocked. Confirm your card details immediately to unblock it:</p><p><a href="http://login.verify.examplebank.card-update.example/confirm">https://www.examplebank.example/confirm</a></p></body></html>

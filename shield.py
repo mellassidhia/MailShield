@@ -86,6 +86,8 @@ def find_clues(features, blocked_links):
     clues = []
     if blocked_links:
         clues.append("A link is already in the blacklist")
+    if features["link_mismatch"] > 0:
+        clues.append("A link shows one address but leads to another")
     if features["url_has_ip"]:
         clues.append("A link uses an IP address instead of a domain name")
     if features["url_has_at"]:

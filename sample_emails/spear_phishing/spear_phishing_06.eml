@@ -2,11 +2,6 @@ From: Delta Parts Billing <billing@deltaparts-invoices.example>
 Reply-To: accounts@mailbox.example
 To: recipient@mail.example
 Subject: Invoice 2291 from your supplier Delta Parts
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/html; charset=utf-8
 
-Hello Nour,
-
-Please find invoice 2291 for the March delivery. Payment is due next week. You can view and download it here:
-https://deltaparts-invoices.example/invoice/2291
-
-Delta Parts Billing
+<html><body><p>Hello Nour,</p><p>Please find invoice 2291 for the March delivery. Payment is due next week. You can view and download it here: <a href="https://deltaparts-invoices.example/invoice/2291">deltaparts.example/invoice/2291</a></p><p>Delta Parts Billing</p></body></html>

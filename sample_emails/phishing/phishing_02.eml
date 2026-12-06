@@ -1,8 +1,6 @@
 From: QuickParcel Delivery <delivery@quickparcel-tracking.example>
 To: recipient@mail.example
 Subject: Your package could not be delivered
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/html; charset=utf-8
 
-Your package could not be delivered because of an unpaid delivery fee of 2.50.
-Pay the fee now or the package will be returned to the sender:
-http://quickparcel-tracking.example/pay-fee/verify?id=88213
+<html><body><p>Your package could not be delivered because of an unpaid delivery fee of 2.50.</p><p>Pay the fee now or the package will be returned to the sender: <a href="http://quickparcel-tracking.example/pay-fee/verify?id=88213">www.quickparcel.example/track</a></p></body></html>

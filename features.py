@@ -17,6 +17,7 @@ NUMBER_COLUMNS = [
     "url_num_hyphens",
     "url_no_https",
     "url_suspicious_words",
+    "link_mismatch",
     "sender_name_mismatch",
     "reply_to_mismatch",
     "subject_urgency_words",
