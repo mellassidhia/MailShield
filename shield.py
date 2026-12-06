@@ -31,6 +31,7 @@ model = joblib.load(MODEL_PATH)
 with open(THRESHOLDS_PATH) as f:
     thresholds = json.load(f)
 
+
 # ---------------------------------------------------------------
 # 3. Read an email
 # ---------------------------------------------------------------
