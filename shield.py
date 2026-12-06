@@ -4,6 +4,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime
 
 import joblib
@@ -118,6 +119,7 @@ def find_clues(features, blocked_links):
 
 
 def detect_email(raw_email, use_blacklist=True):
+    start = time.perf_counter()
     row = parse_email(raw_email)
     features = emails_to_features(pd.DataFrame([row]))
     score = float(model.predict_proba(features)[0, 1])
@@ -139,6 +141,7 @@ def detect_email(raw_email, use_blacklist=True):
         "links": links,
         "blocked_links": blocked_links,
         "new_blacklisted_links": [],
+        "analysis_ms": round((time.perf_counter() - start) * 1000, 1),
     }
 
 

@@ -33,6 +33,7 @@ def show_result(result):
     st.text(f"From: {result['sender']}\nSubject: {result['subject']}")
     st.metric("Risk score", f"{result['score_percent']}%")
     st.progress(min(int(result["score_percent"]), 100))
+    st.caption(f"Analyzed in {result['analysis_ms']} ms")
 
     if result["decision"] == "QUARANTINE":
         st.error("QUARANTINE: the email is blocked and its links are blacklisted")

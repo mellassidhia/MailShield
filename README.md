@@ -15,9 +15,7 @@ MailShield analyzes an email and the links it contains to estimate whether it is
 - [x] Choice of the decision thresholds
 - [x] IDS/IPS engine (risk score, clues, quarantine, blacklist, log)
 - [x] Streamlit application
-- [ ] Real-time mode
-
-The detailed results are in [report_step2.md](report_step2.md).
+- [x] Instant analysis of an email (paste or upload, result in milliseconds)
 
 ## Safety rule
 
@@ -59,7 +57,6 @@ Run the scripts in this order:
 | `shield.py` | IDS/IPS engine: score, clues, decision, blacklist and log |
 | `app.py` | Streamlit application |
 | `sample_emails/` | fabricated test emails (legitimate, phishing, spear phishing) |
-| `report_step2.md` | progress report |
 
 ## Data
 
