@@ -1,0 +1,4 @@
+file,sender,subject,score_percent,decision,clues
+legitimate.eml,Sara Ben Ali <sara.benali@university.example>,Meeting notes for Thursday project review,0.6,ACCEPTED,
+phishing.eml,ExampleBank Support <security@examplebank-verify.example>,URGENT: Your account will be suspended immediately,100.0,QUARANTINE,"A link is already in the blacklist | A link uses an IP address instead of a domain name | A link does not use HTTPS | Links contain suspicious words (login, verify, secure, update, account) | The reply address is from a different domain than the sender | The subject contains urgency words | The text contains many exclamation marks"
+spear_phishing.eml,Karim Haddad <karim.haddad@fictional-corp-hr.example>,Payroll update for your team,58.3,QUARANTINE,"A link is already in the blacklist | A link does not use HTTPS | Links contain suspicious words (login, verify, secure, update, account)"

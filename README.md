@@ -28,7 +28,7 @@ Python 3.11 or newer is required.
 ```
 python -m venv venv
 venv\Scripts\activate
-pip install pandas scikit-learn matplotlib beautifulsoup4 nltk joblib streamlit notebook
+pip install pandas scikit-learn matplotlib beautifulsoup4 nltk joblib streamlit reportlab notebook
 ```
 
 On Linux or macOS, replace the second line with `source venv/bin/activate`.
@@ -55,6 +55,7 @@ Run the scripts in this order:
 | `train_models.py` | training, comparison and saving of the best model |
 | `choose_threshold.py` | choice of the suspect and quarantine thresholds |
 | `shield.py` | IDS/IPS engine: score, clues, decision, blacklist and log |
+| `pdf_report.py` | PDF report of one analysis |
 | `app.py` | Streamlit application |
 | `sample_emails/` | fabricated test emails (legitimate, phishing, spear phishing) |
 

@@ -1,8 +1,10 @@
 import html
+import os
 
 import pandas as pd
 import streamlit as st
 
+import pdf_report
 import shield
 from features import address_domain, domain_of
 
@@ -191,8 +193,8 @@ def show_result(result):
 # 4. Tabs
 # ---------------------------------------------------------------
 
-tab_analyze, tab_dashboard, tab_history, tab_blacklist = st.tabs(
-    ["🔍 Analyze an email", "📊 Dashboard", "🕘 History", "🚫 Blacklist"]
+tab_analyze, tab_batch, tab_dashboard, tab_history, tab_blacklist = st.tabs(
+    ["🔍 Analyze an email", "📦 Batch analysis", "📊 Dashboard", "🕘 History", "🚫 Blacklist"]
 )
 
 with tab_analyze:
@@ -204,7 +206,77 @@ with tab_analyze:
         if not raw_email:
             st.warning("Upload or paste an email first.")
         else:
-            show_result(shield.analyze_email(raw_email))
+            st.session_state["result"] = shield.analyze_email(raw_email)
+
+    if "result" in st.session_state:
+        result = st.session_state["result"]
+        show_result(result)
+        st.download_button(
+            "Download the report (PDF)",
+            pdf_report.make_pdf(result, shield.thresholds),
+            file_name="mailshield_report.pdf",
+            mime="application/pdf",
+        )
+
+with tab_batch:
+    st.write("Analyze many emails at once. Every email is also added to the history, and quarantined links are blacklisted.")
+    batch_files = st.file_uploader(
+        "Upload several emails (.eml or .txt)", type=["eml", "txt"], accept_multiple_files=True
+    )
+    folder_path = st.text_input("Or type the path of a folder (its subfolders are included)")
+
+    if st.button("Analyze all", type="primary"):
+        emails = [(file.name, file.read()) for file in batch_files]
+        if folder_path:
+            if not os.path.isdir(folder_path):
+                st.error("This folder does not exist.")
+            else:
+                for folder, _, names in os.walk(folder_path):
+                    for name in sorted(names):
+                        if name.lower().endswith((".eml", ".txt")):
+                            with open(os.path.join(folder, name), "rb") as f:
+                                emails.append((name, f.read()))
+
+        if not emails:
+            st.warning("Upload emails or type a folder path first.")
+        else:
+            rows = []
+            progress = st.progress(0)
+            for number, (name, raw_email) in enumerate(emails, start=1):
+                result = shield.analyze_email(raw_email)
+                rows.append(
+                    {
+                        "file": name,
+                        "sender": result["sender"],
+                        "subject": result["subject"],
+                        "score_percent": result["score_percent"],
+                        "decision": result["decision"],
+                        "clues": " | ".join(result["clues"]),
+                    }
+                )
+                progress.progress(number / len(emails))
+            st.session_state["batch_results"] = pd.DataFrame(rows)
+
+    if "batch_results" in st.session_state:
+        batch_results = st.session_state["batch_results"]
+        columns = st.columns(4)
+        columns[0].metric("Emails analyzed", len(batch_results))
+        for column, decision in zip(columns[1:], ["ACCEPTED", "SUSPICIOUS", "QUARANTINE"]):
+            column.metric(decision.capitalize(), int((batch_results["decision"] == decision).sum()))
+        st.dataframe(batch_results, hide_index=True)
+        csv_column, pdf_column, _ = st.columns([1, 1, 2])
+        csv_column.download_button(
+            "Download the results (CSV)",
+            batch_results.to_csv(index=False).encode("utf-8"),
+            file_name="batch_results.csv",
+            mime="text/csv",
+        )
+        pdf_column.download_button(
+            "Download the report (PDF)",
+            pdf_report.make_batch_pdf(batch_results, shield.thresholds),
+            file_name="mailshield_batch_report.pdf",
+            mime="application/pdf",
+        )
 
 with tab_dashboard:
     history = shield.read_history()
@@ -255,6 +327,12 @@ with tab_history:
         st.info("No email analyzed yet.")
     else:
         st.dataframe(history.iloc[::-1], hide_index=True)
+        st.download_button(
+            "Download the history (CSV)",
+            history.to_csv(index=False).encode("utf-8"),
+            file_name="history.csv",
+            mime="text/csv",
+        )
 
     st.subheader("Quarantined emails")
     quarantine = shield.read_quarantine()
@@ -262,6 +340,12 @@ with tab_history:
         st.info("No email in quarantine.")
     else:
         st.dataframe(quarantine.iloc[::-1], hide_index=True)
+        st.download_button(
+            "Download the quarantine (CSV)",
+            quarantine.to_csv(index=False).encode("utf-8"),
+            file_name="quarantine.csv",
+            mime="text/csv",
+        )
 
 with tab_blacklist:
     st.subheader("Blacklisted links")
